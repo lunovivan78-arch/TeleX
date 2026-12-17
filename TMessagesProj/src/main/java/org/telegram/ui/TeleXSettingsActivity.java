@@ -48,8 +48,8 @@ public class TeleXSettingsActivity extends BaseFragment {
         SharedPreferences preferences =
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
 
-        boolean purpleEnabled =
-            preferences.getBoolean(KEY_PURPLE, true);
+        boolean secondsEnabled =
+    preferences.getBoolean(KEY_SECONDS, false);
 
         FrameLayout content = new FrameLayout(context);
         content.setBackgroundColor(
