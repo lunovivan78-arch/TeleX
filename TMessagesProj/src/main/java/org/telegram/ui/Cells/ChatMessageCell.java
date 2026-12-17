@@ -18520,7 +18520,11 @@ timeString = LocaleController.formatSmallDateChat(currentMessageObject.realDate)
                 }
                 timeString = LocaleController.formatPmEditedDate(editDate);
             } else {
-                timeString = (getString(R.string.EditedMessage) + " " + LocaleController.getInstance().getFormatterDay().format((long) (messageObject.messageOwner.date) * 1000));
+                timeString = getString(R.string.EditedMessage) + " "
+        + (showSeconds
+        ? LocaleController.getInstance().getFormatterDayWithSeconds()
+        : LocaleController.getInstance().getFormatterDay())
+        .format((long) messageObject.messageOwner.date * 1000);
             }
         } else if (currentMessageObject.isSaved && currentMessageObject.messageOwner.fwd_from != null && (currentMessageObject.messageOwner.fwd_from.date != 0 || currentMessageObject.messageOwner.fwd_from.saved_date != 0)) {
             int date = currentMessageObject.messageOwner.fwd_from.saved_date;
