@@ -33612,16 +33612,13 @@ public class ChatActivity extends BaseFragment implements
     if (selectedObject != null) {
         GhostModeStorage.archiveMessage(selectedObject);
 
-        BulletinFactory.of(this)
-                .createSimpleBulletin(
-                        R.raw.ic_save,
-                        "Повідомлення збережено в архів"
-                )
-                .show();
+        case OPTION_GHOST_ARCHIVE: {
+    if (selectedObject != null) {
+        GhostModeStorage.archiveMessage(selectedObject);
     }
     break;
 }
-            case OPTION_RETRY: {
+           case OPTION_RETRY: {
                 final MessageObject object = selectedObject;
                 final MessageObject.GroupedMessages group = selectedObjectGroup;
                 AlertsCreator.ensurePaidMessageConfirmation(currentAccount, getDialogId(), group != null ? group.messages.size() : 1, payStars -> {
@@ -46764,7 +46761,7 @@ public class ChatActivity extends BaseFragment implements
 
 items.add("Зберегти в архів");
     options.add(OPTION_GHOST_ARCHIVE);
-    icons.add(R.drawable.msg_save);
+    icons.add(R.drawable.outline_revert_24);
 }
 }
 private boolean showWelcomeMessageRevertOption(MessageObject messageObject) {
