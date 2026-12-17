@@ -2,21 +2,29 @@
 package org.telegram.ui;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.view.View;
+import android.widget.CompoundButton;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Switch;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.R;
-import org.telegram.messenger.LocaleController;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.LayoutHelper;
 
 public class TeleXSettingsActivity extends BaseFragment {
+
+    private TextView title;
+    private TextView description;
+
+    private static final String PREFS = "telex_settings";
+    private static final String KEY_PURPLE = "purple_accent";
 
     @Override
     public View createView(Context context) {
@@ -36,6 +44,12 @@ public class TeleXSettingsActivity extends BaseFragment {
             }
         );
 
+        SharedPreferences preferences =
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+
+        boolean purpleEnabled =
+            preferences.getBoolean(KEY_PURPLE, true);
+
         FrameLayout content = new FrameLayout(context);
         content.setBackgroundColor(
             Theme.getColor(Theme.key_windowBackgroundGray)
@@ -50,36 +64,55 @@ public class TeleXSettingsActivity extends BaseFragment {
             AndroidUtilities.dp(20)
         );
 
-        TextView title = new TextView(context);
+        title = new TextView(context);
         title.setText("Ласкаво просимо до TeleX!");
         title.setTextSize(20);
-        title.setTextColor(
-            Theme.getColor(Theme.key_windowBackgroundWhiteBlackText)
-        );
+        layout.addView(title);
 
-        layout.addView(
-            title,
-            LayoutHelper.createLinear(
-                LayoutHelper.MATCH_PARENT,
-                LayoutHelper.WRAP_CONTENT
-            )
+        description = new TextView(context);
+        description.setText(
+            "Тут будуть налаштування та функції мода TeleX."
         );
-
-        TextView description = new TextView(context);
-        description.setText("Тут будуть налаштування та функції мода TeleX.");
         description.setTextSize(15);
-        description.setTextColor(
-            Theme.getColor(Theme.key_windowBackgroundWhiteGrayText)
-        );
 
-        LinearLayout.LayoutParams params =
+        LinearLayout.LayoutParams descriptionParams =
             new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             );
-        params.topMargin = AndroidUtilities.dp(12);
+        descriptionParams.topMargin = AndroidUtilities.dp(12);
+        layout.addView(description, descriptionParams);
 
-        layout.addView(description, params);
+        Switch purpleSwitch = new Switch(context);
+        purpleSwitch.setText("Фіолетове оформлення TeleX");
+        purpleSwitch.setTextSize(16);
+        purpleSwitch.setChecked(purpleEnabled);
+
+        LinearLayout.LayoutParams switchParams =
+            new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+        switchParams.topMargin = AndroidUtilities.dp(24);
+        layout.addView(purpleSwitch, switchParams);
+
+        updateAccent(purpleEnabled);
+
+        purpleSwitch.setOnCheckedChangeListener(
+            new CompoundButton.OnCheckedChangeListener() {
+                @Override
+                public void onCheckedChanged(
+                    CompoundButton button,
+                    boolean checked
+                ) {
+                    preferences.edit()
+                        .putBoolean(KEY_PURPLE, checked)
+                        .apply();
+
+                    updateAccent(checked);
+                }
+            }
+        );
 
         content.addView(
             layout,
@@ -91,5 +124,16 @@ public class TeleXSettingsActivity extends BaseFragment {
 
         fragmentView = content;
         return fragmentView;
+    }
+
+    private void updateAccent(boolean enabled) {
+        int accentColor = enabled
+            ? Color.rgb(115, 87, 200)
+            : Theme.getColor(Theme.key_windowBackgroundWhiteBlackText);
+
+        title.setTextColor(accentColor);
+        description.setTextColor(
+            Theme.getColor(Theme.key_windowBackgroundWhiteGrayText)
+        );
     }
 }
