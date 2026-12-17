@@ -18515,7 +18515,14 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
             timeString = LocaleController.formatSeenDate(date);
         } else {
-            timeString = LocaleController.getInstance().getFormatterDay().format((long) (messageObject.messageOwner.date) * 1000);
+            boolean showSeconds = ApplicationLoader.applicationContext
+        .getSharedPreferences("telex_settings", Context.MODE_PRIVATE)
+        .getBoolean("show_seconds", false);
+
+timeString = (showSeconds
+        ? LocaleController.getInstance().getFormatterDayWithSeconds()
+        : LocaleController.getInstance().getFormatterDay())
+        .format((long) (messageObject.messageOwner.date) * 1000);
         }
         if (currentMessageObject.messageOwner.video_processing_pending) {
             timeString = formatString(R.string.ScheduledTimeApprox, timeString);
