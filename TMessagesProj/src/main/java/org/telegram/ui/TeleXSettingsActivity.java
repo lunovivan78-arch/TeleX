@@ -158,6 +158,14 @@ ghostSwitch.setOnCheckedChangeListener(
                 LinearLayout.LayoutParams.WRAP_CONTENT
             );
         secondsParams.topMargin = AndroidUtilities.dp(20);
+        Switch secondsSwitch = new Switch(context);
+secondsSwitch.setText("Показувати секунди");
+secondsSwitch.setTextSize(16);
+
+boolean secondsEnabled =
+        preferences.getBoolean("show_seconds", false);
+
+secondsSwitch.setChecked(secondsEnabled);
         layout.addView(secondsSwitch, secondsParams);
 
         secondsSwitch.setOnCheckedChangeListener(
