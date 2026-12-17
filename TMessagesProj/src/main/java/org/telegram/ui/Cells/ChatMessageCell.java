@@ -18497,10 +18497,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         } else if (currentMessageObject.scheduled && currentMessageObject.messageOwner.date == 0x7FFFFFFE) {
             timeString = "";
         } else if (currentMessageObject.realDate != 0) {
-            boolean showSeconds = ApplicationLoader.applicationContext
-        .getSharedPreferences("telex_settings", Context.MODE_PRIVATE)
-        .getBoolean("show_seconds", false);
-
+            
 timeString = LocaleController.formatSmallDateChat(currentMessageObject.realDate)
         + ", "
         + (showSeconds
