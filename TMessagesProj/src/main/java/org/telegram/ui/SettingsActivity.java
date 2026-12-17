@@ -862,10 +862,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             case 9:
                 presentSettingFragment(new LiteModeSettingsActivity());
                 break;
-            case 10:
-                presentSettingFragment(new LanguageSelectActivity());
+            
+            case 27:
+                presentSettingFragment(new TeleXSettingsActivity());
                 break;
-
             case 11:
                 presentSettingFragment(new PremiumPreviewFragment("settings"));
                 break;
