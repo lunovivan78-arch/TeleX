@@ -114,7 +114,32 @@ public class TeleXSettingsActivity extends BaseFragment {
                 }
             }
         );
+        Switch secondsSwitch = new Switch(context);
+        secondsSwitch.setText("Показувати секунди в часі повідомлень");
+        secondsSwitch.setTextSize(16);
+        secondsSwitch.setChecked(secondsEnabled);
 
+        LinearLayout.LayoutParams secondsParams =
+            new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+        secondsParams.topMargin = AndroidUtilities.dp(20);
+        layout.addView(secondsSwitch, secondsParams);
+
+        secondsSwitch.setOnCheckedChangeListener(
+            new CompoundButton.OnCheckedChangeListener() {
+                @Override
+                public void onCheckedChanged(
+                    CompoundButton button,
+                    boolean checked
+                ) {
+                    preferences.edit()
+                        .putBoolean(KEY_SECONDS, checked)
+                        .apply();
+                }
+            }
+        );
         content.addView(
             layout,
             LayoutHelper.createFrame(
