@@ -116,10 +116,41 @@ public class TeleXSettingsActivity extends BaseFragment {
                 }
             }
         );
-        Switch secondsSwitch = new Switch(context);
-        secondsSwitch.setText("Показувати секунди в часі повідомлень");
-        secondsSwitch.setTextSize(16);
-        secondsSwitch.setChecked(secondsEnabled);
+        Switch ghostSwitch = new Switch(context);
+ghostSwitch.setText("Режим привида");
+ghostSwitch.setTextSize(16);
+
+boolean ghostEnabled = preferences.getBoolean("ghost_mode", false);
+ghostSwitch.setChecked(ghostEnabled);
+
+LinearLayout.LayoutParams ghostParams =
+        new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+
+ghostParams.setMargins(
+        AndroidUtilities.dp(16),
+        AndroidUtilities.dp(12),
+        AndroidUtilities.dp(16),
+        AndroidUtilities.dp(12)
+);
+
+layout.addView(ghostSwitch, ghostParams);
+
+ghostSwitch.setOnCheckedChangeListener(
+        new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(
+                    CompoundButton button,
+                    boolean checked
+            ) {
+                preferences.edit()
+                        .putBoolean("ghost_mode", checked)
+                        .apply();
+            }
+        }
+);
 
         LinearLayout.LayoutParams secondsParams =
             new LinearLayout.LayoutParams(
