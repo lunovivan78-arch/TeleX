@@ -8,6 +8,7 @@
 
 package org.telegram.ui;
 
+import org.telegram.messenger.GhostModeStorage;
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.AndroidUtilities.lerp;
 import static org.telegram.messenger.LocaleController.formatPluralStringComma;
@@ -1264,6 +1265,7 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_VIEW_STATISTICS = 115;
     public final static int OPTION_WELCOME_REVERT = 116;
     public final static int OPTION_SEND_MONEY = 117;
+    public final static int OPTION_GHOST_ARCHIVE = 118;
 
     private final static int[] allowedNotificationsDuringChatListAnimations = new int[]{
             NotificationCenter.messagesRead,
@@ -33606,6 +33608,19 @@ public class ChatActivity extends BaseFragment implements
         }
         boolean preserveDim = false;
         switch (option) {
+            case OPTION_GHOST_ARCHIVE: {
+    if (selectedObject != null) {
+        GhostModeStorage.archiveMessage(selectedObject);
+
+        BulletinFactory.of(this)
+                .createSimpleBulletin(
+                        R.raw.ic_save,
+                        "Повідомлення збережено в архів"
+                )
+                .show();
+    }
+    break;
+}
             case OPTION_RETRY: {
                 final MessageObject object = selectedObject;
                 final MessageObject.GroupedMessages group = selectedObjectGroup;
@@ -46738,7 +46753,19 @@ public class ChatActivity extends BaseFragment implements
             options.add(OPTION_WELCOME_REVERT);
             icons.add(R.drawable.outline_revert_24);
         }
-    }
+    if (ApplicationLoader.applicationContext
+        .getSharedPreferences("telex_settings", Context.MODE_PRIVATE)
+        .getBoolean("ghost_mode", false)
+        && selectedObject != null
+        && selectedObject.messageOwner != null
+        && selectedObject.messageOwner.action == null
+        && !selectedObject.isEphemeral()
+        && !selectedObject.isSponsored()) {
+
+    items.add("Зберегти в архів");
+    options.add(OPTION_GHOST_ARCHIVE);
+    icons.add(R.drawable.msg_save);
+}
 
     private boolean showWelcomeMessageRevertOption(MessageObject messageObject) {
         return chatMode == MODE_DEFAULT && messageObject != null && messageObject.isWelcomeAnchored();
