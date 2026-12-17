@@ -50,7 +50,9 @@ public class TeleXSettingsActivity extends BaseFragment {
 
         boolean secondsEnabled =
     preferences.getBoolean(KEY_SECONDS, false);
-
+        boolean purpleEnabled =
+    preferences.getBoolean(KEY_PURPLE, true);
+        
         FrameLayout content = new FrameLayout(context);
         content.setBackgroundColor(
             Theme.getColor(Theme.key_windowBackgroundGray)
