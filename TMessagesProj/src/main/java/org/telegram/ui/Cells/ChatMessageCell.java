@@ -18552,8 +18552,20 @@ timeString = (showSeconds
                 currentTimeString = ", " + timeString;
             }
         } else {
-            currentTimeString = timeString;
-        }
+    currentTimeString = timeString;
+}
+
+if (ApplicationLoader.applicationContext
+        .getSharedPreferences("telex_settings", Context.MODE_PRIVATE)
+        .getBoolean("ghost_mode", false)
+        && GhostModeStorage.isArchived(
+                currentMessageObject.getDialogId(),
+                currentMessageObject.getId())) {
+    currentTimeString = TextUtils.concat(
+            currentTimeString,
+            " 🗑"
+    );
+}
         if (currentMessageObject.isStakedDice()) {
             currentTimeString = TextUtils.concat("💎", StarsIntroActivity.formatTON(currentMessageObject.getStakedDiceAmount()), "  ", currentTimeString);
             currentTimeString = StarsIntroActivity.replaceDiamond(currentTimeString, 0.55f, null, 0, dp(-.33f), 1.05f);
