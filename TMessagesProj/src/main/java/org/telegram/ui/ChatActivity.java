@@ -46762,12 +46762,13 @@ public class ChatActivity extends BaseFragment implements
         && !selectedObject.isEphemeral()
         && !selectedObject.isSponsored()) {
 
-    items.add("Зберегти в архів");
+        items.add("Зберегти в архів");
     options.add(OPTION_GHOST_ARCHIVE);
     icons.add(R.drawable.msg_save);
 }
+}
 
-    private boolean showWelcomeMessageRevertOption(MessageObject messageObject) {
+private boolean showWelcomeMessageRevertOption(MessageObject messageObject) {
         return chatMode == MODE_DEFAULT && messageObject != null && messageObject.isWelcomeAnchored();
     }
 
