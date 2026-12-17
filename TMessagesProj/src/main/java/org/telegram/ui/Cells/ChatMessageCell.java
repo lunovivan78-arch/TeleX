@@ -18506,7 +18506,12 @@ timeString = LocaleController.formatSmallDateChat(currentMessageObject.realDate)
         : LocaleController.getInstance().getFormatterDay())
         .format((long) currentMessageObject.realDate * 1000);
         } else if (currentMessageObject.isRepostPreview) {
-            timeString = LocaleController.formatSmallDateChat(messageObject.messageOwner.date) + ", " + LocaleController.getInstance().getFormatterDay().format((long) (messageObject.messageOwner.date) * 1000);
+            timeString = LocaleController.formatSmallDateChat(messageObject.messageOwner.date)
+        + ", "
+        + (showSeconds
+        ? LocaleController.getInstance().getFormatterDayWithSeconds()
+        : LocaleController.getInstance().getFormatterDay())
+        .format((long) messageObject.messageOwner.date * 1000);
         } else if (edited) {
             if (AppGlobalConfig.getInstance(currentAccount).messagePrimaryEditedDate.get()) {
                 int editDate = currentMessagesGroup != null ? currentMessagesGroup.getMaxEditDate() : messageObject.messageOwner.edit_date;
