@@ -18495,7 +18495,16 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         } else if (currentMessageObject.scheduled && currentMessageObject.messageOwner.date == 0x7FFFFFFE) {
             timeString = "";
         } else if (currentMessageObject.realDate != 0) {
-            timeString = LocaleController.formatSmallDateChat(currentMessageObject.realDate) + ", " + LocaleController.getInstance().getFormatterDay().format((long) (currentMessageObject.realDate) * 1000);
+            boolean showSeconds = ApplicationLoader.applicationContext
+        .getSharedPreferences("telex_settings", Context.MODE_PRIVATE)
+        .getBoolean("show_seconds", false);
+
+timeString = LocaleController.formatSmallDateChat(currentMessageObject.realDate)
+        + ", "
+        + (showSeconds
+        ? LocaleController.getInstance().getFormatterDayWithSeconds()
+        : LocaleController.getInstance().getFormatterDay())
+        .format((long) currentMessageObject.realDate * 1000);
         } else if (currentMessageObject.isRepostPreview) {
             timeString = LocaleController.formatSmallDateChat(messageObject.messageOwner.date) + ", " + LocaleController.getInstance().getFormatterDay().format((long) (messageObject.messageOwner.date) * 1000);
         } else if (edited) {
