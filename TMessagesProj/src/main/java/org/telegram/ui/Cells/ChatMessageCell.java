@@ -18488,9 +18488,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 }
             }
         }
-        boolean showSeconds = ApplicationLoader.applicationContext
-        .getSharedPreferences("telex_settings", Context.MODE_PRIVATE)
-        .getBoolean("show_seconds", false);
             timeString = ""; // Long.toString(currentMessageObject.getId());
         } else if (currentMessageObject.notime || currentMessageObject.isSponsored() || currentMessageObject.isQuickReply() || currentMessageObject.isWelcomeMessage()) {
             timeString = "";
