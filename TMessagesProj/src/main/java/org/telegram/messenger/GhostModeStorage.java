@@ -112,4 +112,21 @@ public class GhostModeStorage {
 
         return result;
     }
+
+    public static void archiveMessage(MessageObject messageObject) {
+        if (messageObject == null || messageObject.messageOwner == null) {
+            return;
+        }
+
+        long dialogId = messageObject.getDialogId();
+        int messageId = messageObject.getId();
+
+        CharSequence messageText = messageObject.messageText;
+
+        archiveMessage(
+                dialogId,
+                messageId,
+                messageText == null ? "" : messageText.toString()
+        );
+    }
 }
