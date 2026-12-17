@@ -24,7 +24,7 @@ public class TeleXSettingsActivity extends BaseFragment {
     private TextView description;
 
     private static final String PREFS = "telex_settings";
-    private static final String KEY_PURPLE = "purple_accent";
+    private static final String KEY_SECONDS = "show_seconds";
 
     @Override
     public View createView(Context context) {
