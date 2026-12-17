@@ -18532,10 +18532,7 @@ timeString = LocaleController.formatSmallDateChat(currentMessageObject.realDate)
             }
             timeString = LocaleController.formatSeenDate(date);
         } else {
-            boolean showSeconds = ApplicationLoader.applicationContext
-        .getSharedPreferences("telex_settings", Context.MODE_PRIVATE)
-        .getBoolean("show_seconds", false);
-
+            
 timeString = (showSeconds
         ? LocaleController.getInstance().getFormatterDayWithSeconds()
         : LocaleController.getInstance().getFormatterDay())
